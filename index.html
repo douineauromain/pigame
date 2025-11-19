@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Puissance Inversion</title>
+	<link rel="stylesheet" type="text/css" href="style_div.css">
+	<script type="text/javascript" src="game.js" defer></script>
+	<link rel="icon" type="image/png" href="images/CVIDEB.png" />
+</head>
+
+<body>
+
+	<header class="hero">
+		<div id="music-player">
+			<audio id="background-music" loop autoplay></audio>
+			<button id="music-toggle" class="pill-button">Mute</button>
+		</div>
+		<div class="hero__content">
+			<img src="./images/Titre.png" alt="Puissance Inversion" class="hero__logo">
+			<p class="hero__baseline">Puissance 4 revisité &bull; édition 2012 &rarr; 2025</p>
+		</div>
+	</header>
+
+	<div id="intro">
+		<div class="intro__actions">
+			<a class="pill-link" href="mailto:yago@yagoserver.net">Laisser un commentaire</a>
+			<button class="pill-button intro__close boutonJ" type="button">Fermer</button>
+		</div>
+		<p align="left">
+			Plongez dans **Puissance Inversion**, une réinterprétation moderne du classique Puissance 4 ! Né d'une
+			semaine de code passion en 2012, ce jeu emblématique a été entièrement repensé pour 2025. Affrontez un ami
+			en local dans un duel stratégique où l'objectif est d'aligner 4 carrés horizontalement ou verticalement.
+			<br><br>
+			Mais attention, ici, la victoire se joue par des inversions audacieuses : choisissez et déplacez de 2 à 4
+			cases pour déjouer votre adversaire. Grâce à l'intelligence artificielle, l'expérience a été sublimée : une
+			refonte complète du code, un design "Liquid Glass" captivant et entièrement responsive, une gestion des
+			scores affinée et des aides de jeu intuitives. Découvrez l'alliance parfaite entre nostalgie et innovation,
+			pour des parties toujours plus fluides et tactiques !
+		</p>
+		<div class="intro__links">
+			<a class="pill-link pill-link--outline" target="_blank" href="./2012">Version de 2012</a>
+			<a class="pill-link pill-link--outline" target="_blank"
+				href="https://yagoshack.yagoserver.net/images/-DYnGIu.png">Voir tuto</a>
+		</div>
+		<img src="tuto.gif" alt="Tutoriel Puissance Inversion"><br>
+
+	</div>
+
+	<div id="contenu">
+		<br>
+		<div class="game-actions">
+			<button id="startLocalGame" class="btn secondary">Nouvelle partie contre joueur local</button>
+			<button id="startAiGame" class="btn secondary">Nouvelle partie contre IA</button>
+		</div>
+		<div class="board-wrapper">
+			<TABLE id="table_64" class="game-board">
+				<TR>
+					<TD id="A1"></TD>
+					<TD id="B1"></TD>
+					<TD id="C1"></TD>
+					<TD id="D1"></TD>
+					<TD id="E1"></TD>
+					<TD id="F1"></TD>
+					<TD id="G1"></TD>
+					<TD id="H1"></TD>
+				</TR>
+				<TR>
+					<TD id="A2"></TD>
+					<TD id="B2"></TD>
+					<TD id="C2"></TD>
+					<TD id="D2"></TD>
+					<TD id="E2"></TD>
+					<TD id="F2"></TD>
+					<TD id="G2"></TD>
+					<TD id="H2"></TD>
+				</TR>
+				<TR>
+					<TD id="A3"></TD>
+					<TD id="B3"></TD>
+					<TD id="C3"></TD>
+					<TD id="D3"></TD>
+					<TD id="E3"></TD>
+					<TD id="F3"></TD>
+					<TD id="G3"></TD>
+					<TD id="H3"></TD>
+				</TR>
+				<TR>
+					<TD id="A4"></TD>
+					<TD id="B4"></TD>
+					<TD id="C4"></TD>
+					<TD id="D4"></TD>
+					<TD id="E4"></TD>
+					<TD id="F4"></TD>
+					<TD id="G4"></TD>
+					<TD id="H4"></TD>
+				</TR>
+				<TR>
+					<TD id="A5"></TD>
+					<TD id="B5"></TD>
+					<TD id="C5"></TD>
+					<TD id="D5"></TD>
+					<TD id="E5"></TD>
+					<TD id="F5"></TD>
+					<TD id="G5"></TD>
+					<TD id="H5"></TD>
+				</TR>
+				<TR>
+					<TD id="A6"></TD>
+					<TD id="B6"></TD>
+					<TD id="C6"></TD>
+					<TD id="D6"></TD>
+					<TD id="E6"></TD>
+					<TD id="F6"></TD>
+					<TD id="G6"></TD>
+					<TD id="H6"></TD>
+				</TR>
+				<TR>
+					<TD id="A7"></TD>
+					<TD id="B7"></TD>
+					<TD id="C7"></TD>
+					<TD id="D7"></TD>
+					<TD id="E7"></TD>
+					<TD id="F7"></TD>
+					<TD id="G7"></TD>
+					<TD id="H7"></TD>
+				</TR>
+				<TR>
+					<TD id="A8"></TD>
+					<TD id="B8"></TD>
+					<TD id="C8"></TD>
+					<TD id="D8"></TD>
+					<TD id="E8"></TD>
+					<TD id="F8"></TD>
+					<TD id="G8"></TD>
+					<TD id="H8"></TD>
+				</TR>
+			</TABLE>
+		</div>
+		<div id="score-popup" class="score-popup" style="display: none;"></div>
+
+		<div class="validation-controls">
+			<button id="validateMove" class="btn primary" style="display: none;">Valider</button>
+		</div>
+
+		<div class="info-panels">
+			<div id="blocinfo" class="card">
+				<TABLE class="ip">
+					<CAPTION><b>Infos :</b></CAPTION>
+					<TR>
+						<TD>Au tour de :</TD>
+						<TD id="tour">.</TD>
+					</TR>
+					<TR>
+						<TD>Info :</TD>
+						<TD id="info">.</TD>
+					</TR>
+				</TABLE>
+			</div>
+
+			<div id="blocpt" class="card">
+				<TABLE class="ip">
+					<CAPTION><b>Points :</b></CAPTION>
+					<TR>
+						<TD></TD>
+						<TD>Joueur 1</TD>
+						<TD>Joueur 2</TD>
+					</TR>
+					<TR>
+						<TD>Alignements :</TD>
+						<TD id="alignJ1"></TD>
+						<TD id="alignJ2"></TD>
+					</TR>
+					<TR>
+						<TD>Points :</TD>
+						<TD id="PointsJ1"></TD>
+						<TD id="PointsJ2"></TD>
+					</TR>
+				</TABLE>
+			</div>
+		</div>
+		<div class="card rules-card">
+			<h3>Comprendre Alignements vs Points</h3>
+			<p><strong>Alignements :</strong> nombre d&#39;alignements de 4 pions actuellement visibles sur le plateau.
+				Si un alignement est cassé, le compteur redescend immédiatement.</p>
+			<p><strong>Points :</strong> total cumulatif gagné au moment où vous validez un coup. Chaque nouvel
+				alignement découvert à la validation ajoute des points (et parfois des bonus selon le nombre de cases
+				déplacées). Ces points restent, même si l&#39;alignement disparaît plus tard.</p>
+			<p><strong>Comment marquer :</strong> sélectionnez 2 à 4 cases alignées horizontalement ou verticalement
+				pour permuter la position des pions, validez, puis surveillez la zone &laquo; Alignements &raquo; pour
+				voir ce que vous venez de créer. Les points se comptent pour le joueur actif uniquement.</p>
+			<p><strong>Fin de partie :</strong> la partie s&#39;arrête dès qu&#39;un joueur atteint <b>20 points</b>.
+				Son score est alors annoncé dans la zone Infos. Utilisez le bouton &laquo; Nouvelle partie &raquo; pour
+				relancer immédiatement sans recharger la page.</p>
+		</div>
+	</div>
+	<hr>
+	<footer class="footer">
+		<p>BETA 0.9 by Yago_</p>
+		<div class="footer-separator"></div>
+		<a href="http://yagoserver.net/" target="_blank">Yagoserver.net</a>
+	</footer>
+
+	<div id="divPlayer">
+		<audio id="audioclic">
+			<source src="./sons/clic.mp3" />
+		</audio>
+		<audio id="audiobadclic">
+			<source src="./sons/badclic.mp3" />
+		</audio>
+		<audio id="audiovalidok">
+			<source src="./sons/validok.mp3" />
+		</audio>
+	</div>
+
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Puissance Inversion</title>
+	<link rel="stylesheet" type="text/css" href="style_div.css">
+	<script type="text/javascript" src="game.js"></script>
+	<link rel="icon" type="image/png" href="images/CVIDEB.png" />
+	
+</head>
+<body>
+<?php
+    require 'fb-php-sdk/facebook.php';
+
+    $app_id = '269028133232696';
+    $app_secret = 'a50e11d9f864744c9453f38f5913eb2f';
+    $app_namespace = 'puissance-i';
+    $app_url = 'https://apps.facebook.com/' . $app_namespace . '/';
+    $scope = 'email,publish_actions';
+
+    // Init the Facebook SDK
+    $facebook = new Facebook(array(
+         'appId'  => $app_id,
+         'secret' => $app_secret,
+));
+
+// Get the current user
+$user = $facebook->getUser();
+echo $user;
+
+// If the user has not installed the app, redirect them to the Login Dialog
+if (!$user) {
+        $loginUrl = $facebook->getLoginUrl(array(
+        'scope' => $scope,
+        'redirect_uri' => $app_url,
+        ));
+
+        print('<script> top.location.href=\'' . $loginUrl . '\'</script>');
+}
+?>
+
+	<div id="bandeau1"><h2><br><img src="./images/Titre.png"></div>
+	<div id="bandeau2"></div>
+
+	<div id="bg"></div>
+	<div id="bd"></div>
+	
+	<div id="contenu">
+		<br>
+		<TABLE id="table_64"> 
+		<TR> 
+			<TD id="A1"></TD> 
+			<TD id="B1"></TD> 
+			<TD id="C1"></TD> 
+			<TD id="D1"></TD> 
+			<TD id="E1"></TD> 
+			<TD id="F1"></TD> 
+			<TD id="G1"></TD> 
+			<TD id="H1"></TD> 
+		</TR> 
+		<TR> 
+			<TD id="A2"></TD> 
+			<TD id="B2"></TD> 
+			<TD id="C2"></TD> 
+			<TD id="D2"></TD> 
+			<TD id="E2"></TD> 
+			<TD id="F2"></TD> 
+			<TD id="G2"></TD> 
+			<TD id="H2"></TD> 
+		</TR> 
+		<TR>
+			<TD id="A3"></TD> 
+			<TD id="B3"></TD> 
+			<TD id="C3"></TD> 
+			<TD id="D3"></TD> 
+			<TD id="E3"></TD> 
+			<TD id="F3"></TD> 
+			<TD id="G3"></TD> 
+			<TD id="H3"></TD> 
+		</TR>
+		<TR>
+			<TD id="A4"></TD> 
+			<TD id="B4"></TD> 
+			<TD id="C4"></TD> 
+			<TD id="D4"></TD> 
+			<TD id="E4"></TD> 
+			<TD id="F4"></TD> 
+			<TD id="G4"></TD> 
+			<TD id="H4"></TD> 
+		</TR>
+		<TR>
+			<TD id="A5"></TD> 
+			<TD id="B5"></TD> 
+			<TD id="C5"></TD> 
+			<TD id="D5"></TD> 
+			<TD id="E5"></TD> 
+			<TD id="F5"></TD> 
+			<TD id="G5"></TD> 
+			<TD id="H5"></TD> 
+		</TR>
+		<TR>
+			<TD id="A6"></TD> 
+			<TD id="B6"></TD> 
+			<TD id="C6"></TD> 
+			<TD id="D6"></TD> 
+			<TD id="E6"></TD> 
+			<TD id="F6"></TD> 
+			<TD id="G6"></TD> 
+			<TD id="H6"></TD> 
+		</TR>
+		<TR>
+			<TD id="A7"></TD> 
+			<TD id="B7"></TD> 
+			<TD id="C7"></TD> 
+			<TD id="D7"></TD> 
+			<TD id="E7"></TD> 
+			<TD id="F7"></TD> 
+			<TD id="G7"></TD> 
+			<TD id="H7"></TD> 
+		</TR>
+		<TR>
+			<TD id="A8"></TD> 
+			<TD id="B8"></TD> 
+			<TD id="C8"></TD> 
+			<TD id="D8"></TD> 
+			<TD id="E8"></TD> 
+			<TD id="F8"></TD> 
+			<TD id="G8"></TD> 
+			<TD id="H8"></TD> 
+		</TR>
+		</TABLE>
+		<br/>
+		<button class="bouton7" onclick="Valider();">&nbsp;&nbsp;Valider&nbsp;&nbsp;</button><br>
+
+		<div id="blocinfo">
+		
+			<TABLE class="ip">
+			<CAPTION><b>Infos :</b></CAPTION>
+			<br/>
+			<TR><TD>Au tour de :</TD><TD id="tour">.</TD></TR>
+			<TR><TD>Info :</TD><TD id="info">.</TD></TR>
+			</TABLE>
+		</div>
+		
+		<div id="blocpt">
+		<br/>
+			<TABLE class="ip">
+			<CAPTION><b>Points :</b></CAPTION>
+			<TR><TD></TD><TD>Joueur 1</TD><TD>Joueur 2</TD></TR>
+			<TR><TD>Alignements :</TD><TD id="alignJ1"></TD><TD id="alignJ2"></TD></TR>
+			<TR><TD>Points :</TD><TD id="PointsJ1"></TD><TD id="PointsJ2"></TD></TR>
+			</TABLE>
+		</div>
+	</div>
+	<hr>
+	<div id="piedpage">
+		<span>BETA 0.8 by Yago_nfs_tm_91- / <a href="http://yagoserver.net/">Yagoserver.net</a></span><br/>
+		<audio src="./sons/MiniMix8.mp3" controls></audio>
+	</div>
+
+	<div id="divPlayer">
+		<audio id="audioclic">
+			<source src="./sons/clic.mp3"/>
+		</audio>
+		<audio id="audiobadclic">
+			<source src="./sons/badclic.mp3"/>
+		</audio>
+		<audio id="audiovalidok">
+			<source src="./sons/validok.mp3"/>
+		</audio>
+	</div>
+
+</body>
+</html>
